@@ -1,6 +1,6 @@
 ---
 site_name: do_i_need_to_upgrade
-site_url: https://do_i_need_to_upgrade.readthedocs.io/
+site_url: https://do-i-need-to-upgrade.readthedocs.io/en/latest/
 site_author: Matthew Martin <matthewdeanmartin@gmail.com>
 site_description: Drop-in application self-upgrade checker and vulnerability auditor
 repo_url: https://github.com/matthewdeanmartin/do_i_need_to_upgrade
@@ -19,8 +19,9 @@ nav:
   - Installation: installation.md
   - Usage:
       - Quick Start: usage/quickstart.md
+      - Vendoring: usage/vendoring.md
   - Contributing: extending/CONTRIBUTING.md
-  - Change Log: CHANGELOG.md
+  - Change Log: https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/CHANGELOG.md
 validation:
   nav:
     omitted_files: warn

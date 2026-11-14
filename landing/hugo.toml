@@ -1,0 +1,7 @@
+baseURL = 'https://matthewdeanmartin.github.io/do_i_need_to_upgrade/'
+locale = 'en-US'
+title = 'Do I Need to Upgrade? — update checks for Python apps'
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[params]
+  description = 'A Python library for app update checks, vulnerability auditing, and installer-aware upgrade commands.'

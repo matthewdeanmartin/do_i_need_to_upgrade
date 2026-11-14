@@ -1,5 +1,7 @@
 # do_i_need_to_upgrade
 
+[Homepage](https://matthewdeanmartin.github.io/do_i_need_to_upgrade/) · [Quick-start guide](https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/quickstart.md) · [PyPI](https://pypi.org/project/do-i-need-to-upgrade/)
+
 Do your users need some way to know that your python application has published a new version?
 
 A drop-in Python library that gives any application zero-cost background update checking, vulnerability auditing, and
@@ -89,9 +91,7 @@ and pass `settings=` to any API function or the integrate helpers.
 
 ### Want to minimize dependencies?
 
-For lean host apps, there are two recommended integration paths
-(
-see [docs/usage/vendoring.md](https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/vendoring.md)):
+For lean host apps, see the [vendoring guide](https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/vendoring.md):
 
 - **Optional extras in the host app** — keep `do_i_need_to_upgrade` out of the
   base install and offer it behind something like `my-app[all]`. The app
@@ -209,10 +209,3 @@ about it.
 - [poetry-plugin-upgrade](https://pypi.org/project/poetry-plugin-upgrade/) upgrades dependency constraints in a
   Poetry-managed project. It is development-time dependency maintenance tooling, not an application runtime self-update
   helper.
-
-
-## Python 3.15 verification (2026-10-04)
-
-104 tests pass on RC3 stable, prerelease-allowed dependencies, and 3.14.7; core installed-wheel and CLI startup pass. No production source changes.
-
-Locks refreshed with `uv lock --upgrade`. Every dependency install used published wheels only in fresh environments; no source builds. Full developer groups still have wheel blockers, so unit-suite success does not certify the full developer setup. Evidence and limits: `C:/github/python315_batch6_2026-10-04.md`. Human operators review and file upstream bugs.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17232c">
+  <meta name="description" content="{{ .Site.Params.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Site.Title }}">
+  <meta property="og:description" content="{{ .Site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <title>{{ .Site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header class="header container">
+    <a class="wordmark" href="{{ .Site.BaseURL }}" aria-label="Do I Need to Upgrade? home"><span class="mark">↗</span><span>do_i_need_to_upgrade</span></a>
+    <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#integrate">Integrate</a><a href="https://github.com/matthewdeanmartin/do_i_need_to_upgrade">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill"><span class="pulse"></span> FOR PYTHON APPLICATIONS</div>
+        <h1>Keep your app <span>in the know.</span></h1>
+        <p class="lede">Let users know when a new release is available. Check in the background, surface a quiet notification, and offer an upgrade command that understands how the app was installed.</p>
+        <div class="hero-links"><a class="button button-primary" href="https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/quickstart.md">Read the quick start <span>↗</span></a><a class="button button-outline" href="https://pypi.org/project/do-i-need-to-upgrade/">View on PyPI <span>↗</span></a></div>
+        <p class="tiny">For end-user applications · Python 3.11+</p>
+      </div>
+      <div class="status-panel" aria-label="Illustrative update check output">
+        <div class="panel-top"><span class="panel-badge">APP HEALTH</span><span class="panel-dots"><i></i><i></i><i></i></span></div>
+        <div class="panel-content">
+          <div class="app-icon">A</div><p class="panel-label">YOUR APPLICATION</p><h2>Update available</h2><p class="panel-sub">A new release is ready. Your users can choose when to upgrade.</p>
+          <div class="version-track"><div><small>INSTALLED</small><strong>1.4.0</strong></div><span class="track-arrow">→</span><div><small>AVAILABLE</small><strong>1.5.0</strong></div></div>
+          <div class="panel-command"><span>$</span> my-app upgrade <span class="command-caret">▌</span></div>
+        </div>
+        <div class="panel-foot"><span class="foot-dot"></span> Checks can run in the background</div>
+      </div>
+    </section>
+
+    <section class="strip"><div class="container strip-inner"><p>Know when to update.</p><span>·</span><p>Let users decide.</p><span>·</span><p>Use the right installer.</p></div></section>
+
+    <section class="how container" id="how-it-works">
+      <div class="section-intro"><p class="kicker">01 — THE FLOW</p><h2>From release to<br><em>gentle reminder.</em></h2><p>Built to sit inside a CLI app without turning startup into a network request.</p></div>
+      <div class="flow-grid">
+        <article><div class="number">01 <span>↗</span></div><h3>Check quietly</h3><p>A background check looks for newer releases. A sidecar cache keeps repeat checks light.</p></article>
+        <article><div class="number">02 <span>◷</span></div><h3>Notify at the right time</h3><p>Choose a cached exit message or return the result to your own interface. A cooloff window can hold back fresh releases.</p></article>
+        <article><div class="number">03 <span>⌘</span></div><h3>Offer a path forward</h3><p>Expose an upgrade subcommand that detects uv tool, pipx, or a virtual environment before running an installer command.</p></article>
+      </div>
+    </section>
+
+    <section class="integrate" id="integrate"><div class="container integrate-grid"><div><p class="kicker">02 — INTEGRATION</p><h2>Start with<br>two lines.</h2><p>Add the checker to your application, or use the CLI to check installed tools directly.</p><a class="text-link" href="https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/quickstart.md">See the full integration guide ↗</a></div><div class="code-window"><div class="code-heading"><span>app.py</span><span>PYTHON</span></div><pre><code><span class="code-purple">from</span> do_i_need_to_upgrade <span class="code-purple">import</span> (
+    check_for_updates, GenericHost
+)
+
+host = GenericHost(dist_name=<span class="code-green">"my-app"</span>)
+check_for_updates(host=host, position=<span class="code-green">"start"</span>)</code></pre><div class="code-note">For short-lived apps, use <code>position="end"</code> or <code>"both"</code>.</div></div></div></section>
+
+    <section class="control container"><div class="section-intro"><p class="kicker">03 — USER CONTROL</p><h2>Checks on their terms.</h2><p>People using your app can disable network checks, rely on cached results, or snooze a package.</p></div><div class="control-grid"><article><span class="control-symbol">○</span><h3>Network kill switch</h3><p><code>DO_I_NEED_TO_UPGRADE=off</code> disables checks entirely. <code>no-network</code> keeps them local to the cache.</p></article><article><span class="control-symbol">◫</span><h3>Installer aware</h3><p>Upgrade commands detect how the app was installed and select the matching tool, instead of changing an unrelated environment.</p></article><article><span class="control-symbol">◇</span><h3>Audit when needed</h3><p>The CLI can run vulnerability checks through available audit tools and report results separately from release checks.</p></article></div></section>
+
+    <section class="cta"><div class="container cta-inner"><div><p class="kicker">READY TO TRY IT?</p><h2>Give your app a heads-up.</h2><p>Start with the quick-start guide and choose the integration that fits your CLI.</p></div><a class="button button-light" href="https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/quickstart.md">Open quick start <span>↗</span></a></div></section>
+  </main>
+  <footer class="container"><span>do_i_need_to_upgrade</span><div><a href="https://github.com/matthewdeanmartin/do_i_need_to_upgrade/blob/main/docs/usage/quickstart.md">Guide</a><a href="https://github.com/matthewdeanmartin/do_i_need_to_upgrade">Source</a><a href="https://pypi.org/project/do-i-need-to-upgrade/">PyPI</a></div></footer>
+</body>
+</html>
