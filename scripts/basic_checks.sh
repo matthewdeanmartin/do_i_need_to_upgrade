@@ -74,7 +74,6 @@ rm -rf "${TMP_DIR}"
 trap 'rm -rf "${TMP_DIR}"' EXIT
 mkdir -p "${TMP_DIR}"
 CACHE="${TMP_DIR}/cache"
-CACHE_FILE="${CACHE}/do_i_need_to_upgrade.json"
 
 echo "=== do_i_need_to_upgrade basic_checks ==="
 
